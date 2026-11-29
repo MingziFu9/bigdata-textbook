@@ -86,7 +86,9 @@ def plain(s):
     s = re.sub(r'<sup class="cite">.*?</sup>', "", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]*\)(\{[^}]*\})?", r"\1", s)
     s = re.sub(r"\{ *[.#:a-z][^}]*\}", "", s)
-    s = re.sub(r"<[^>]+>", "", s)
+    # HTML 标签只在代码（反引号）外面去掉：`<class 'int'>` 这类代码要保留
+    s = "".join(part if part.startswith("`") else re.sub(r"<[^>]+>", "", part)
+                for part in re.split(r"(`[^`]*`)", s))
     return s.strip()
 
 
@@ -96,7 +98,7 @@ def headings(text, level):
     for line in text.split("\n"):
         if line.startswith("```"):
             fence = not fence
-        m = None if fence else re.match(r"^(#{1,6}) (.*)$", line)
+        m = None if fence else re.match(r"^(#{1,6}) (.*?)(?:\s*\{ *#[^}]*\})?$", line)   # 去掉显式锚点 { #116 }
         if m and len(m.group(1)) <= level:
             if cur is not None:
                 out.append((cur, "\n".join(buf)))
@@ -140,6 +142,13 @@ def parse_quizzes(text):
     for m in re.finditer(pat, tail + "\n"):
         cls, answer, body, exp = m.groups()
         kind = "多选" if "quiz-multi" in cls else "判断" if "quiz-judge" in cls else "单选"
+        cm = re.search(r"^\s*```\w*\n(.*?)\n\s*```\s*$", body, re.S | re.M)
+        code = ""
+        if cm:
+            lines = cm.group(1).split("\n")
+            ind = min((len(l) - len(l.lstrip()) for l in lines if l.strip()), default=0)
+            code = "\n".join(l[ind:] for l in lines)
+            body = body[:cm.start()] + body[cm.end():]
         stem = " ".join(l.strip() for l in body.split("\n") if l.strip() and not re.match(r"^\s*- ", l))
         stem = re.sub(r"^\*\*\d+\.\*\* *", "", stem)
         options = [re.sub(r"^- ", "", l.strip()) for l in body.split("\n") if re.match(r"^\s*- ", l)]
@@ -147,7 +156,7 @@ def parse_quizzes(text):
         ref = re.search(r"\[回看 ?([^\]]+)\]", exp)
         explain = " ".join(l.strip() for l in exp_lines
                            if l.strip() and not l.startswith("**答案") and not l.startswith("考查") and "{ .quiz-meta }" not in l)
-        out.append({"kind": kind, "stem": plain(stem), "options": [plain(o) for o in options], "answer": answer,
+        out.append({"kind": kind, "stem": plain(stem), "code": code, "options": [plain(o) for o in options], "answer": answer,
                     "explain": plain(explain), "ref": ref.group(1) if ref else ""})
     return out
 

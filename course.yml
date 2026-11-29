@@ -23,6 +23,12 @@ lab_word: 实验                        # 每个实验的三级标题前缀（##
 frontier_title: 前沿视窗              # 每章“前沿”小节的名称，导论用“身边的 AI”
 certificates: []                      # 人才培养方案没有给本课挂证书
 
+slides:                               # 课件的课程特色（系列统一版式见 tools/make_slides.py）
+  family: 数据                        # 课程群：基础 / 系统 / 数据 / 模型 / 应用，决定主题色
+  case: 小象优选 · 一个电商平台的大数据之路   # 封面“贯穿案例”
+  character: xiaozhou                 # 故事页默认人物插画 slides/images/xiaozhou.png
+  prompt: "$"                         # 终端页的提示符
+
 # 章节：dir 是 docs/chapters/ 下的文件夹名（两位章号开头），short 用于学习图谱等窄处
 # theory / lab 是本章学时；labs 可单独覆盖本章实验数；offline 可指定本章线下学时（不写则按 online_ratio 分）
 chapters:

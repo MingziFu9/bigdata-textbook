@@ -1,0 +1,63 @@
+# 课程思政 · 思维工具微课（与网页教材中嵌入的微课一一对应）
+# 生成课件时，本章有微课的，会在对应小节末尾自动加一页“思维工具微课”，也可在底稿里写 !ideology 编号 指定位置。
+# 微课重做或换链接时只改这里：video 是网页教材里的视频路径（相对 site_url），cover 是封面截图。
+- id: K1
+  title: 二百四十万份问卷，为什么还是猜错了？
+  tool: 三问来源
+  duration: '4:46'
+  summary: 二百四十万份问卷还是猜错了选举结果，样本再大，来源偏了也没用。
+  chapter: 1
+  section: '1.1'
+  section_title: 什么是大数据
+  video: assets/video/k1.mp4
+  cover: images/ideology/k1.jpg
+- id: K2
+  title: 一份文件，为什么要存三份？
+  tool: 权衡表
+  duration: '4:02'
+  summary: 每份文件存三份看似浪费，用权衡表看懂 HDFS 副本在可靠与空间间的取舍。
+  chapter: 3
+  section: '3.1'
+  section_title: HDFS 解决什么问题
+  video: assets/video/k2.mp4
+  cover: images/ideology/k2.jpg
+- id: K3
+  title: 一个人数完全国的人，要多少年？
+  tool: 估个数量级
+  duration: '4:57'
+  summary: 一个人数完全国的人要多久？先估数量级，理解为什么要分布式计算。
+  chapter: 4
+  section: '4.1'
+  section_title: MapReduce 解决什么问题
+  video: assets/video/k3.mp4
+  cover: images/ideology/k3.jpg
+- id: K4
+  title: 一句查询，背后有几层在干活？
+  tool: 分层拆解
+  duration: '4:19'
+  summary: 一句查询突然变慢不知找谁，把系统分成几层逐层排查。
+  chapter: 5
+  section: '5.1'
+  section_title: Hive 解决什么问题
+  video: assets/video/k4.mp4
+  cover: images/ideology/k4.jpg
+- id: K5
+  title: 任务慢了，先别忙着改
+  tool: 改一处，记一笔
+  duration: '4:01'
+  summary: 一口气用了五个提速办法，结果还出了错：一次只改一处，改了就记。
+  chapter: 11
+  section: '11.5'
+  section_title: 个别任务特别慢：数据倾斜
+  video: assets/video/k5.mp4
+  cover: images/ideology/k5.jpg
+- id: K6
+  title: 大屏上的手机号，该不该出现？
+  tool: 授权与知情
+  duration: '4:44'
+  summary: 把带手机号的大屏截图发到大群，个人信息展示前先想授权与知情。
+  chapter: 12
+  section: '12.4'
+  section_title: 大数据项目的数据合规
+  video: assets/video/k6.mp4
+  cover: images/ideology/k6.jpg
