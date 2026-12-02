@@ -89,7 +89,7 @@ GROUP BY HOUR(log_time);
 
 一句话：数据库管“做生意”，数据仓库管“看生意”。Hive 是建立在 Hadoop 上的数据仓库工具，它擅长对海量历史数据做批量统计，但**不适合**做单条记录的实时增删改，一条最简单的查询也要几秒钟。所以企业通常两者都用：业务系统用 MySQL，每天夜里把数据同步到 Hive 里做分析。
 
-??? microvideo "思维工具微课｜一句查询，背后有几层在干活？　4 分 19 秒"
+??? microvideo "思维工具微课｜一句查询，背后有几层在干活？　2 分 28 秒"
 
     <video class="mv-video" controls preload="none" playsinline poster="../../assets/video/k4.jpg">
       <source src="../../assets/video/k4.mp4" type="video/mp4">

@@ -1,4 +1,4 @@
-# 《大数据技术处理技术》本机实验环境（编者实测：Python 3.12；numpy 2.5 需要 Python 3.12 及以上）
+# 《大数据处理技术》本机实验环境（编者实测：Python 3.12；numpy 2.5 需要 Python 3.12 及以上）
 # 安装：pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 # Hadoop、Hive、Kafka、Spark 集群运行在 Docker 里（见 cluster/ 和附录 C），不用 pip 安装
 # 只列学生实验真正用到的库，版本号是编者实际运行过的；后续章节写到时再补充

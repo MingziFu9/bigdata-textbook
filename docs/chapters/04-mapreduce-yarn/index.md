@@ -97,7 +97,7 @@ flowchart LR
 
 今天，直接手写 MapReduce 程序的人已经不多了，更常用的是第 5 章的 Hive 和第 6 章起的 Spark。但 Hive 把 SQL 语句翻译成的计算任务、Spark 的分组汇总，都要经过和 MapReduce 一样的“Map、Shuffle、Reduce”过程，第 11 章分析“作业为什么慢”时还会反复用到本章的知识。所以本章的重点不是背 API，而是**看懂数据在集群里是怎样流动的**。
 
-??? microvideo "思维工具微课｜一个人数完全国的人，要多少年？　4 分 57 秒"
+??? microvideo "思维工具微课｜一个人数完全国的人，要多少年？　2 分 34 秒"
 
     <video class="mv-video" controls preload="none" playsinline poster="../../assets/video/k3.jpg">
       <source src="../../assets/video/k3.mp4" type="video/mp4">

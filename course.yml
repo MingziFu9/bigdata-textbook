@@ -7,8 +7,8 @@
 # 也从这里读取课程名、学时等信息
 # ============================================================
 
-title: 大数据技术处理技术            # 书名
-description: 面向成人教育人工智能技术应用专业（专科）的《大数据技术处理技术》教材，12 章 36 个动手实验，在自己电脑上用 Docker 搭 Hadoop/Spark 小集群
+title: 大数据处理技术            # 书名
+description: 面向成人教育人工智能技术应用专业（专科）的《大数据处理技术》教材，12 章 36 个动手实验，在自己电脑上用 Docker 搭 Hadoop/Spark 小集群
 audience: 成人教育（继续教育）人工智能技术应用专业专科学生，多为在职学习者
 github_user: MingziFu9                # 网址 https://<github_user>.github.io/<repo>/
 repo: bigdata-textbook                # GitHub 仓库名（用模板新建后改成本课的，如 ml-textbook）

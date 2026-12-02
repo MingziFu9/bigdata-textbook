@@ -1,6 +1,6 @@
 # 站点名、描述、网址和 nav 由 python tools/course.py sync 根据 course.yml 生成，请改 course.yml，不要手改这几项
-site_name: 大数据技术处理技术
-site_description: 面向成人教育人工智能技术应用专业（专科）的《大数据技术处理技术》教材，12 章 36 个动手实验，在自己电脑上用 Docker 搭 Hadoop/Spark 小集群
+site_name: 大数据处理技术
+site_description: 面向成人教育人工智能技术应用专业（专科）的《大数据处理技术》教材，12 章 36 个动手实验，在自己电脑上用 Docker 搭 Hadoop/Spark 小集群
 site_url: https://mingzifu9.github.io/bigdata-textbook/
 repo_url: https://github.com/MingziFu9/bigdata-textbook
 docs_dir: docs

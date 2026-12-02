@@ -196,7 +196,7 @@ result = salted_orders.join(salted_shops, ["shop_id", "salt"])                  
 
 至于 AQE：它也能自动拆分倾斜的关联分区，但默认只处理“比中位数大 5 倍、并且超过 256 MB”的分区。<sup class="cite">[[1]](#ref11-1)</sup> 实验 11-2 中热点分区只有 15 MB 左右，没有达到门槛，AQE 只是把 200 个小任务合并成了几个，热点分区仍然原样留在一个任务里。生产环境中的倾斜分区动辄几个 GB，AQE 能解决一大部分；它处理不了的（比如窗口函数中的倾斜），还要靠加盐。
 
-??? microvideo "思维工具微课｜任务慢了，先别忙着改　4 分 01 秒"
+??? microvideo "思维工具微课｜任务慢了，先别忙着改　2 分 34 秒"
 
     <video class="mv-video" controls preload="none" playsinline poster="../../assets/video/k5.jpg">
       <source src="../../assets/video/k5.mp4" type="video/mp4">
